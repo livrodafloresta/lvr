@@ -1,8 +1,8 @@
 // Show bar columns and per-line coverage for one region of a page.
 //   node scripts/bars-debug.mjs file.pdf page
-import { extractFile } from "../src/node.js";
-import { splitPage, buildLines, within } from "../src/layout.js";
-import { barSegments, barColumns, coverLines, lineBand } from "../src/bars.js";
+import { extractFile } from "../src/convert/node.js";
+import { splitPage, buildLines, within } from "../src/convert/layout.js";
+import { barSegments, barColumns, coverLines, lineBand } from "../src/convert/bars.js";
 const [file, pageArg] = process.argv.slice(2);
 const ir = await extractFile(file, { pages: [Number(pageArg)] });
 const p = ir.pages[0];

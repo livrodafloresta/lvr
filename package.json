@@ -1,22 +1,61 @@
 {
-  "name": "@livrodafloresta/lvr-convert",
-  "version": "0.1.0",
+  "name": "@livrodafloresta/lvr",
+  "version": "0.2.0",
   "private": true,
-  "description": "Deterministic PDF to .lvr converter for text-based hinário PDFs (no OCR, no LLM).",
+  "description": "Read, edit, show and write .lvr hinário files, and convert hinário PDFs to .lvr.",
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
-    "./node": { "types": "./src/node.d.ts", "default": "./src/node.js" }
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./elements": {
+      "types": "./dist/elements/index.d.ts",
+      "default": "./dist/elements/index.js"
+    },
+    "./convert": {
+      "types": "./src/convert/index.d.ts",
+      "default": "./src/convert/index.js"
+    },
+    "./convert/node": {
+      "types": "./src/convert/node.d.ts",
+      "default": "./src/convert/node.js"
+    }
   },
-  "bin": { "lvr-convert": "bin/lvr-convert.mjs" },
-  "files": ["src", "bin", "LVR-File-Definition.md"],
+  "bin": {
+    "lvr-convert": "bin/lvr-convert.mjs"
+  },
+  "files": [
+    "dist",
+    "src/convert",
+    "bin",
+    "LVR-File-Definition.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/clean.mjs && tsc",
+    "build:web": "vite build",
     "test": "node --test test/*.test.mjs"
   },
-  "engines": { "node": ">=22.13" },
-  "dependencies": { "pdfjs-dist": "6.3.289" },
-  "devDependencies": { "vite": "^7.3.1" }
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "6.3.289",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  },
+  "sideEffects": [
+    "./dist/elements/*.js"
+  ],
+  "peerDependencies": {
+    "pdfjs-dist": "6.3.289"
+  },
+  "peerDependenciesMeta": {
+    "pdfjs-dist": {
+      "optional": true
+    }
+  }
 }

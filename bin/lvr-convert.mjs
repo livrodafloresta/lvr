@@ -5,8 +5,8 @@
 // file name) is used.
 import fs from "node:fs";
 import path from "node:path";
-import { extractFile } from "../src/node.js";
-import { convert } from "../src/convert.js";
+import { extractFile } from "../src/convert/node.js";
+import { convert } from "../src/convert/convert.js";
 
 const args = process.argv.slice(2);
 const opt = (name) => {

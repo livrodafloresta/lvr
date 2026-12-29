@@ -2,8 +2,9 @@
 // what goes into the .lvr. The lines are invented for these tests.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { convert } from "../src/convert.js";
+import { convert } from "../src/convert/convert.js";
 import { page, ir, hino, barOver, bars } from "./helpers.mjs";
+import { parseLvr, toLvrObject } from "../src/core/index.ts";
 
 const A = ["Eu vou cantar com alegria", "Na luz que vem do coração", "Eu sigo firme no caminho", "Com amor e com atenção"];
 const B = ["A estrela brilha no céu", "E a lua mostra o caminho", "Eu peço força ao meu Pai", "Para seguir sempre unido"];
@@ -93,4 +94,12 @@ test("titles and names leave capitals behind, notation is lowercase", () => {
   h.lines.splice(1, 0, { text: "(Of. MARIA DA LUZ)", y: 72, size: 11 });
   const [song] = songsOf([page(1, h.lines)], { hinarioAuthor: "FULANO DE TAL" });
   assert.deepEqual([song.title, song.notation, song.recebidopor, song.ofereceupara], ["A Estrela Do Mar", "marcha - valsa", "Fulano De Tal", "Maria da Luz"]);
+});
+
+test("what the converter writes, the reader accepts without warnings", () => {
+  const h = hino("1. A ESTRELA (marcha)", [A, B]);
+  const { lvr } = convert(ir([page(1, h.lines, [barOver(h.ys[0])])]), { hinarioTitle: "Teste" });
+  const { document, warnings } = parseLvr(JSON.stringify(lvr));
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(toLvrObject(document), lvr);
 });

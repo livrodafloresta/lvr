@@ -1,7 +1,7 @@
 // Show regions, line roles and hino starts for a PDF.
 //   node scripts/debug.mjs file.pdf [pages]
-import { extractFile } from "../src/node.js";
-import { convert } from "../src/convert.js";
+import { extractFile } from "../src/convert/node.js";
+import { convert } from "../src/convert/convert.js";
 const [file, pagesArg] = process.argv.slice(2);
 let only = null;
 if (pagesArg) { only = new Set(); for (const part of pagesArg.split(",")) { const [a, b] = part.split("-").map(Number); for (let i = a; i <= (b || a); i++) only.add(i); } }

@@ -25,7 +25,7 @@ const pdfjsFiles = {
 };
 
 /**
- * The developer page in web/ (npm run dev; npm run build writes dist/, a folder that runs
+ * The demo pages in web/ (npm run dev; npm run build:web writes web-dist/, a folder that runs
  * on any static web space). Test PDFs go to samples/ (ignored by git, they hold
  * lyrics) and open with ?pdf=/@fs/<absolute path>.
  *
@@ -40,12 +40,13 @@ export default defineConfig({
     fs: { allow: [projectRoot] },
   },
   build: {
-    outDir: "../dist",
+    outDir: "../web-dist",
     emptyOutDir: true,
     target: "es2020",
     // pdf.js is one chunk of its own, loaded when a PDF is opened.
     chunkSizeWarningLimit: 600,
     rollupOptions: {
+      input: ["index.html", "editor.html"].map((f) => path.join(projectRoot, "web", f)),
       output: {
         assetFileNames: (asset) =>
           asset.names.some((n) => n.includes("pdf.worker")) ? "assets/pdf-worker-[hash].js" : "assets/[name]-[hash][extname]",

@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
-import { extractPdf, pdfKind, convert } from "../src/index.js";
+import { extractPdf, pdfKind, convert } from "../src/convert/index.js";
 
 /** A one-page PDF from a content stream, with Helvetica (F1) and Helvetica-Bold (F2). */
 function pdf(content) {

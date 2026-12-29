@@ -1,7 +1,7 @@
 // Show how pages split into regions, with each region's first lines.
 //   node scripts/regions.mjs file.pdf [pages]
-import { extractFile } from "../src/node.js";
-import { splitPage, buildLines } from "../src/layout.js";
+import { extractFile } from "../src/convert/node.js";
+import { splitPage, buildLines } from "../src/convert/layout.js";
 const [file, pagesArg] = process.argv.slice(2);
 let pages;
 if (pagesArg) { pages = []; for (const part of pagesArg.split(",")) { const [a, b] = part.split("-").map(Number); for (let i = a; i <= (b || a); i++) pages.push(i); } }

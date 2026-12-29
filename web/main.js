@@ -3,7 +3,7 @@
  * download the .lvr. `?pdf=<url>` loads a PDF from the dev server instead (for testing).
  */
 
-import { extractPdf, pdfKind, convert } from "../src/index.js";
+import { extractPdf, pdfKind, convert } from "../src/convert/index.js";
 
 const $ = (id) => document.getElementById(id);
 let ir = null;

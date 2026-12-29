@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { capitalCase, titleCase, notationValue, isNotationText, parseNameLine, chordLineKind, removePhrasingHyphens, usesPhrasingHyphens } from "../src/text.js";
-import { folioValue } from "../src/layout.js";
-import { guessLanguage } from "../src/lang.js";
+import { capitalCase, titleCase, notationValue, isNotationText, parseNameLine, chordLineKind, removePhrasingHyphens, usesPhrasingHyphens } from "../src/convert/text.js";
+import { folioValue } from "../src/convert/layout.js";
+import { guessLanguage } from "../src/convert/lang.js";
 
 test("titleCase: every word capitalized, initials kept", () => {
   assert.equal(titleCase("EXAMINE A CONSCIÊNCIA"), "Examine A Consciência");

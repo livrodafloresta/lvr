@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LVR elements</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f1f5f9; color: #0f172a; font: 15px/1.45 system-ui, sans-serif; }
+      header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+      h1 { font-size: 16px; margin: 0 auto 0 0; }
+      main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1100px; margin: 16px auto; padding: 0 16px; align-items: start; }
+      @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+      #message { color: #b45309; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1><code>&lt;lvr-hino-editor&gt;</code> and <code>&lt;lvr-viewer&gt;</code></h1>
+      <span id="message" role="status"></span>
+      <input id="file" type="file" accept=".lvr,.json" aria-label="Open a .lvr file" />
+      <select id="hino" aria-label="Hino"></select>
+      <button id="undo" type="button" disabled>Undo</button>
+      <button id="save" type="button">Download .lvr</button>
+    </header>
+    <main>
+      <lvr-hino-editor id="editor"></lvr-hino-editor>
+      <lvr-viewer id="viewer"></lvr-viewer>
+    </main>
+    <script type="module" src="./editor.js"></script>
+  </body>
+</html>
