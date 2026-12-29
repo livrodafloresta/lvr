@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+# hinário PDFs and their conversions hold lyrics: never commit them
+samples/
+*.pdf
+*.lvr

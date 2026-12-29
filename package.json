@@ -1,0 +1,22 @@
+{
+  "name": "@livrodafloresta/lvr-convert",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic PDF to .lvr converter for text-based hinário PDFs (no OCR, no LLM).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./node": { "types": "./src/node.d.ts", "default": "./src/node.js" }
+  },
+  "bin": { "lvr-convert": "bin/lvr-convert.mjs" },
+  "files": ["src", "bin", "LVR-File-Definition.md"],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "pdfjs-dist": "6.3.289" },
+  "devDependencies": { "vite": "^7.3.1" }
+}

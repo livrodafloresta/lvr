@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>PDF to LVR</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: rgba(30, 41, 59, 0.8);
+        --line: #334155;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #ffd564;
+        --teal: #719c9c;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+      main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      p.lead { color: var(--muted); margin: 0 0 20px; }
+      section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0 0 16px; }
+      label { display: block; color: var(--muted); font-size: 13px; margin: 10px 0 4px; }
+      input[type="text"], select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #475569; background: #0b1222; color: var(--text); font: inherit; }
+      button { padding: 9px 16px; border-radius: 999px; border: 0; background: var(--accent); color: #1e293b; font: inherit; font-weight: 600; cursor: pointer; }
+      button.secondary { background: transparent; color: var(--teal); border: 1px solid var(--teal); }
+      button:disabled { opacity: 0.5; cursor: default; }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+      @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+      #status { color: var(--muted); min-height: 1.4em; }
+      .warn { color: var(--accent); }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 500; }
+      td.num { white-space: nowrap; color: var(--muted); }
+      details { margin-top: 8px; }
+      pre { white-space: pre-wrap; font-size: 13px; color: var(--muted); max-height: 60vh; overflow: auto; }
+      .hidden { display: none; }
+      fieldset { border: 0; padding: 0; margin: 10px 0 0; grid-column: 1 / -1; }
+      legend { color: var(--muted); font-size: 13px; padding: 0; margin-bottom: 4px; }
+      fieldset label { display: flex; gap: 8px; align-items: baseline; color: var(--text); font-size: 14px; margin: 2px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>PDF to LVR</h1>
+      <p class="lead">The PDF is read in this browser and never uploaded.</p>
+
+      <section>
+        <div class="row">
+          <input id="file" type="file" accept="application/pdf,.pdf" />
+        </div>
+        <p id="status"></p>
+      </section>
+
+      <section id="review" class="hidden">
+        <div class="grid">
+          <div>
+            <label for="title">Hinário title</label>
+            <input id="title" type="text" />
+          </div>
+          <div>
+            <label for="author">Received by (hinário author)</label>
+            <input id="author" type="text" />
+          </div>
+        </div>
+        <div id="questions" class="grid"></div>
+        <p class="row" style="margin-top: 16px">
+          <button id="download" type="button">Download .lvr</button>
+          <button id="json" type="button" class="secondary">Show JSON</button>
+        </p>
+      </section>
+
+      <section id="result" class="hidden">
+        <p id="summary"></p>
+        <table>
+          <thead><tr><th>No.</th><th>Title</th><th>Lines</th><th>Bars</th><th>Page</th></tr></thead>
+          <tbody id="hinos"></tbody>
+        </table>
+        <details id="droppedBox" class="hidden">
+          <summary>Left out</summary>
+          <ul id="dropped"></ul>
+        </details>
+        <pre id="out" class="hidden"></pre>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
